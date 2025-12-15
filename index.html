@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería Interactiva Accesible</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #imagenPrincipal {
+            width: 400px;
+            height: 250px;
+            border: 4px solid #333;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .galeria {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* CONTENEDOR DE CADA IMAGEN */
+        .item {
+            position: relative;
+        }
+
+        .galeria img {
+            width: 100px;
+            height: 70px;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* TEXTO SOBRE LA IMAGEN */
+        .texto {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 4px 8px;
+            border-radius: 6px;
+            pointer-events: none;
+        }
+
+        /* Movimiento del ratón */
+        .galeria img:hover,
+        .galeria img:focus {
+            border-color: #007BFF;
+            transform: scale(1.1);
+            outline: none;
+        }
+
+        .activa {
+            border-color: #28a745;
+        }
+    </style>
+</head>
+
+<body onload="agregarTabFocus()">
+
+    <h1>Galería de Fotos Interactiva</h1>
+
+    <img id="imagenPrincipal"
+         src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+         alt="Paisaje de montaña al atardecer">
+
+    <div class="galeria">
+
+        <figure class="item">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470"
+                 alt="Paisaje en Suiza"
+                 onmouseover="cambiarImagen(this)"
+                 onclick="cambiarImagen(this)"
+                 onkeydown="teclado(event, this)">
+            <span class="texto">Suiza</span>
+        </figure>
+
+        <figure class="item">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                 alt="Bosque en Canadá"
+                 onmouseover="cambiarImagen(this)"
+                 onclick="cambiarImagen(this)"
+                 onkeydown="teclado(event, this)">
+            <span class="texto">Canadá</span>
+        </figure>
+
+        <figure class="item">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+                 alt="Playa en Australia"
+                 onmouseover="cambiarImagen(this)"
+                 onclick="cambiarImagen(this)"
+                 onkeydown="teclado(event, this)">
+            <span class="texto">Australia</span>
+        </figure>
+
+    </div>
+
+    <script>
+        /* Se ejecuta al cargar la página */
+        function agregarTabFocus() {
+            console.log("Evento onload activado");
+
+            const imagenes = document.querySelectorAll(".galeria img");
+
+            for (let i = 0; i < imagenes.length; i++) {
+                imagenes[i].setAttribute("tabindex", "0");
+                console.log("Tabindex añadido a imagen " + i);
+            }
+        }
+
+        function cambiarImagen(imagen) {
+            const principal = document.getElementById("imagenPrincipal");
+            principal.src = imagen.src;
+            principal.alt = imagen.alt;
+
+            const miniaturas = document.querySelectorAll(".galeria img");
+            miniaturas.forEach(img => img.classList.remove("activa"));
+
+            imagen.classList.add("activa");
+        }
+
+        function teclado(event, imagen) {
+            if (event.key === "Enter") {
+                cambiarImagen(imagen);
+            }
+        }
+    </script>
+
+</body>
+</html>
